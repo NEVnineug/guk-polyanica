@@ -6,23 +6,27 @@
   const body = document.body;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- шапка: стан при скролі, мобільна панель ---------- */
+  /* ---------- шапка: стан при скролі, мобільна панель ----------
+     Без scroll-обробника: стан відстежують IntersectionObserver-и,
+     тож під час прокрутки немає жодних перерахунків розмітки. */
   const header = $('[data-header]');
   const mbar = $('[data-mbar]');
-  let lastY = window.scrollY;
-  const onScroll = () => {
-    const y = window.scrollY;
-    header && header.classList.toggle('is-scrolled', y > 8);
-    if (mbar) {
-      // ховаємо панель, коли видно футер (щоб не перекривати контакти)
-      const foot = $('.site-footer');
-      const nearFooter = foot && foot.getBoundingClientRect().top < window.innerHeight - 40;
-      mbar.classList.toggle('is-hidden', nearFooter);
+  if ('IntersectionObserver' in window) {
+    if (header) {
+      const sentinel = document.createElement('div');
+      sentinel.setAttribute('aria-hidden', 'true');
+      sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:8px;pointer-events:none';
+      body.prepend(sentinel);
+      new IntersectionObserver(([e]) => header.classList.toggle('is-scrolled', !e.isIntersecting)).observe(sentinel);
     }
-    lastY = y;
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+    const foot = $('.site-footer');
+    if (mbar && foot) {
+      // ховаємо панель, коли видно футер (щоб не перекривати контакти)
+      new IntersectionObserver(([e]) => mbar.classList.toggle('is-hidden', e.isIntersecting), { rootMargin: '0px 0px -40px 0px' }).observe(foot);
+    }
+  } else if (header) {
+    header.classList.add('is-scrolled');
+  }
 
   /* ---------- мобільне меню ---------- */
   const mnav = $('[data-mnav]');
@@ -129,7 +133,13 @@
         if (en.isIntersecting) {
           links.forEach((l) => l.classList.remove('is-active'));
           const a = map.get(en.target.id);
-          if (a) { a.classList.add('is-active'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+          if (a) {
+            a.classList.add('is-active');
+            // прокручуємо лише горизонтальний список, не сторінку
+            const ul = a.parentElement.parentElement;
+            const left = a.offsetLeft;
+            if (left < ul.scrollLeft || left + a.offsetWidth > ul.scrollLeft + ul.clientWidth) ul.scrollTo({ left: Math.max(0, left - 16), behavior: 'smooth' });
+          }
         }
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
@@ -197,15 +207,12 @@
     });
   }
 
-  /* ---------- карта: завантаження при наближенні ---------- */
+  /* ---------- карта: завантаження за кліком ---------- */
   $$('[data-map]').forEach((m) => {
     const frame = $('iframe', m);
-    const load = () => { if (frame.dataset.src) { frame.addEventListener('load', () => m.classList.add('is-loaded'), { once: true }); frame.src = frame.dataset.src; delete frame.dataset.src; } };
+    const load = () => { if (frame.dataset.src) { m.classList.add('is-loading'); frame.addEventListener('load', () => m.classList.add('is-loaded'), { once: true }); frame.src = frame.dataset.src; delete frame.dataset.src; } };
+    // карта вантажиться лише за кліком: важкий iframe не гальмує прокрутку
     $('[data-map-load]', m).addEventListener('click', load);
-    if ('IntersectionObserver' in window) {
-      const mo = new IntersectionObserver((en) => { if (en[0].isIntersecting) { load(); mo.disconnect(); } }, { rootMargin: '200px' });
-      mo.observe(m);
-    }
   });
 
   /* ---------- дати: мінімум сьогодні, виїзд після заїзду ---------- */

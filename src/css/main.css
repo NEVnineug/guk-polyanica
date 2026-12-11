@@ -52,7 +52,7 @@
 /* ---------- reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
-body { margin: 0; background: var(--cream); color: var(--text); font: 400 1.0625rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+body { margin: 0; background: var(--cream); color: var(--text); font: 400 1.0625rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; overflow-x: clip; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -120,8 +120,8 @@ dialog { padding: 0; border: 0; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 32px; }
 
 /* ---------- шапка ---------- */
-.site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); background: rgb(248 242 236 / 0%); transition: background-color .3s, box-shadow .3s, backdrop-filter .3s; }
-.site-header.is-scrolled { background: rgb(248 242 236 / 88%); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); box-shadow: 0 1px 0 var(--line); }
+.site-header { position: sticky; top: 0; z-index: 50; height: var(--header-h); background: rgb(248 242 236 / 0%); transition: background-color .3s, box-shadow .3s; }
+.site-header.is-scrolled { background: rgb(248 242 236 / 97%); box-shadow: 0 1px 0 var(--line); }
 .site-header__row { display: flex; align-items: center; gap: 24px; height: 100%; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; flex: none; }
 .brand img { width: 48px; height: 48px; transition: transform .5s var(--ease); }
@@ -301,7 +301,7 @@ dialog { padding: 0; border: 0; }
 .room-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
 .room-card:hover .room-card__media img { transform: scale(1.05); }
 .room-card__badge, .room-card__flag { position: absolute; top: 14px; padding: 5px 11px; border-radius: 999px; font-size: .74rem; font-weight: 700; letter-spacing: .04em; }
-.room-card__badge { left: 14px; background: rgb(255 252 248 / 92%); color: var(--choco); backdrop-filter: blur(6px); }
+.room-card__badge { left: 14px; background: rgb(255 252 248 / 94%); color: var(--choco); }
 .room-card__flag { right: 14px; background: var(--brick); color: #fff; }
 .room-card__body { display: flex; flex-direction: column; flex: 1; padding: 22px 22px 20px; }
 .room-card__title { font: 500 1.5rem/1.15 var(--serif); }
@@ -523,7 +523,7 @@ dialog { padding: 0; border: 0; }
 .mbar { display: none; }
 @media (max-width: 960px) {
   body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
-  .mbar { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: rgb(255 252 248 / 96%); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px -12px rgb(41 21 18 / 25%); transition: transform .35s var(--ease); }
+  .mbar { position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px -12px rgb(41 21 18 / 25%); transition: transform .35s var(--ease); }
   .mbar.is-hidden { transform: translateY(110%); }
   .mbar a, .mbar button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 50px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--paper); font-weight: 700; font-size: .88rem; color: var(--ink); text-decoration: none; }
   .mbar .ico { color: var(--brick); }
@@ -545,8 +545,8 @@ dialog { padding: 0; border: 0; }
 .phero__media img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--r-lg); box-shadow: var(--shadow-lg); }
 @media (max-width: 900px) { .phero--img .phero__grid { grid-template-columns: 1fr; } }
 
-.subnav { position: sticky; top: var(--header-h); z-index: 20; background: rgb(248 242 236 / 92%); backdrop-filter: blur(12px); border-block: 1px solid var(--line); }
-.subnav ul { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.subnav { position: sticky; top: var(--header-h); z-index: 20; background: rgb(248 242 236 / 98%); border-block: 1px solid var(--line); }
+.subnav ul { position: relative; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
 .subnav a { display: block; padding: 14px 14px; font-weight: 650; font-size: .92rem; white-space: nowrap; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
 .subnav a:hover, .subnav a.is-active { color: var(--brick); border-bottom-color: var(--brick); }
 
@@ -685,7 +685,7 @@ dialog { padding: 0; border: 0; }
 
 /* ---------- модальне вікно ---------- */
 .modal { width: min(680px, calc(100% - 24px)); max-height: calc(100dvh - 24px); border-radius: var(--r-lg); background: var(--cream); color: var(--text); box-shadow: var(--shadow-lg); overflow: auto; }
-.modal::backdrop { background: rgb(29 14 11 / 62%); backdrop-filter: blur(4px); }
+.modal::backdrop { background: rgb(29 14 11 / 70%); }
 .modal[open] { animation: pop .35s var(--ease); }
 @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.98); } }
 .modal__box { position: relative; padding: clamp(24px, 4vw, 40px); }
@@ -716,7 +716,7 @@ dialog { padding: 0; border: 0; }
 @media (max-width: 640px) { .lightbox__nav { top: auto !important; bottom: 20px; transform: none !important; } .lightbox__nav--prev { left: calc(50% - 64px); } .lightbox__nav--next { right: calc(50% - 64px); } }
 
 /* ---------- анімації появи ---------- */
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0s); }
+.js .reveal { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: var(--d, 0s); }
 .js .reveal.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
