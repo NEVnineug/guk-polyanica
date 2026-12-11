@@ -1,0 +1,12 @@
+{
+  "name": "guk-polyanica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Новий сайт готелю GUK Буковель (Поляниця)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node tools/serve.mjs",
+    "check": "node tools/check.mjs"
+  }
+}
