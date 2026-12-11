@@ -112,7 +112,11 @@ page('404.html', {
 // тому всередині 404 використовуємо <base>, що визначається скриптом.
 {
   const f = join(OUT, '404.html');
-  const s = readFileSync(f, 'utf8').replace(
+  let s = readFileSync(f, 'utf8')
+    .replace(/<link rel="preload"[^>]*>\n/g, '')
+    .replace('<link rel="stylesheet" href="./assets/css/main.css">', '<script>document.write(\'<link rel="stylesheet" href="assets/css/main.css">\')</script>')
+    .replace('<script src="./assets/js/main.js" defer></script>', '<script>document.write(\'<script src="assets/js/main.js" defer><\\/script>\')</script>');
+  s = s.replace(
     '<meta charset="utf-8">',
     `<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<script>(function(){var p=location.pathname,i=p.indexOf('/',1);var b=(location.hostname.endsWith('github.io')&&i>0)?p.slice(0,i+1):'/';document.write('<base href="'+b+'">');})();</script>`
   );
